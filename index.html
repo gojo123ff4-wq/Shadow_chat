@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW CHAT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="authModal" class="auth-overlay">
+    <div class="auth-box">
+      <div class="brand-title">SHADOW CHAT</div>
+      <p class="auth-sub">أدخل لقبك وصورتك للبدء في الغرف والدردشة المباشرة</p>
+      <div class="field">
+        <label>اللقب (Nickname)</label>
+        <input id="nickInput" type="text" placeholder="مثال: SHADOW" maxlength="24" />
+      </div>
+      <div class="field">
+        <label>رابط صورة أو اختيار صورة من الجهاز</label>
+        <input id="avatarUrlInput" type="text" placeholder="https://... أو اتركه للصور الجاهزة" />
+        <input id="avatarFileInput" type="file" accept="image/*" style="margin-top:8px; font-size:0.8rem;" />
+      </div>
+      <button id="saveProfileBtn" type="button" class="btn-grad">دخول إلى SHADOW CHAT</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-right">
+      <button id="toggleSidebarBtn" type="button" class="icon-btn">☰ الغرف</button>
+      <div class="room-meta">
+        <div id="currentRoomTitle" class="room-name"># العام</div>
+        <div id="typingIndicator" class="room-status"></div>
+      </div>
+    </div>
+
+    <div class="header-left">
+      <button id="lockRoomBtn" type="button" class="icon-btn" title="قفل/فتح الجروب للأدمن">🔓 مفتوح</button>
+      <button id="deleteRoomBtn" type="button" class="icon-btn danger" title="حذف الجروب">🗑</button>
+      <div id="meChip" class="me-chip" title="تعديل الملف الشخصي">
+        <span id="meAvatarMini" class="avatar sm">S</span>
+        <span id="meNickMini">SHADOW</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside id="sidebar">
+      <div>
+        <div class="sec-title"><span>الغرف والجروبات</span></div>
+        <div id="roomsList" class="room-list"></div>
+        <div class="create-room-row">
+          <input id="newRoomInput" type="text" placeholder="اسم جروب جديد..." />
+          <button id="createRoomBtn" type="button" class="icon-btn">+</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title"><span>الدردشة الخاصة (DM)</span></div>
+        <div id="dmList" class="room-list"></div>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <div id="messagesBox" class="messages"></div>
+
+      <div id="replyBar" class="reply-bar">
+        <span id="replyPreviewText"></span>
+        <button id="cancelReplyBtn" type="button" class="act-link">✕ إلغاء</button>
+      </div>
+
+      <div class="composer">
+        <button id="micBtn" type="button" class="icon-btn" title="تسجيل رسالة صوتية">🎤</button>
+        <input id="msgInput" type="text" placeholder="اكتب رسالتك هنا..." autocomplete="off" />
+        <button id="sendBtn" type="button" class="send-btn">إرسال</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
